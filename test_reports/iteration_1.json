@@ -1,0 +1,38 @@
+{
+  "summary": "First-pass full-stack testing of the 5-Day Cricket Coach Class landing + admin app. Backend: 11/11 pytest cases passed (root, leads create/validate, admin login/auth, leads list, stats). Frontend: landing renders all major sections, hero register button scrolls to form, empty submit shows validation toast, full form submit POSTs /api/leads successfully and opens wa.me/919363099707 link with prefilled message, WhatsApp float CTA has correct wa.me href, admin login rejects wrong token, accepts correct token, dashboard shows stats (4/4) + leads table with the just-submitted lead, and logout clears session. No blocking issues found.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Admin dashboard", "issues": ["Stat values flash '0' briefly after login due to fetchAll being kicked off in useEffect AFTER render — consider initializing with a loading skeleton on the StatCard so the value never visibly reads as 0 before data arrives."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "(Optional polish) Show a small loader/skeleton inside StatCard while admin stats are being fetched so users do not momentarily see '0' before the real value loads."
+  ],
+  "critical_code_review_comments": [
+    "server.py: today_leads uses ISO-string comparison on created_at (string field). Works because ISO 8601 is lexicographically sortable for same-length UTC strings, but mixing string and datetime semantics is fragile. Consider storing created_at as a native BSON datetime (db.leads.insert_one(doc) without doc['created_at']=isoformat()) and using datetime objects in queries.",
+    "server.py uses @app.on_event('shutdown') which is deprecated in FastAPI; consider lifespan handlers.",
+    "RegistrationForm.jsx: window.open is called after a 700ms timeout; this is acceptable but can be blocked by some popup blockers — current toast-first UX is fine.",
+    "Admin.jsx: token is stored in localStorage as plain text — acceptable for shared-secret admin but worth noting (XSS would expose it)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py (new)",
+    "/app/test_reports/pytest/pytest_results.xml (generated)"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "Admin token: cricket-coach-admin-2025 (from /app/memory/test_credentials.md; matches backend ADMIN_TOKEN env)",
+  "seed_data_creation": "Created a few TEST_-prefixed leads + 1 'Playwright Tester ...' lead in the 'leads' Mongo collection during test runs. These will appear in the admin dashboard until cleaned up.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "All endpoints under /api: GET /, POST /leads (public), POST /admin/login, GET /admin/leads, GET /admin/stats (latter three require Bearer cricket-coach-admin-2025). Frontend Shadcn Select role item testids are like 'registration-form-role-aspiring-cricket-coach'. wa.me URL built with WHATSAPP_NUMBER=919363099707 from /app/frontend/src/lib/content.js. window.open should be patched in browser automation tests to capture URL since popups may be blocked. Stats cards may briefly show '0' before stats fetch resolves — add a >2s wait after dashboard mount before asserting their text.",
+  "rca of the issue": "Initial automated run reported 'Total Leads 0 / Today 0' in the admin UI even though API returned correct counts. Root cause: timing race — the playwright script read stat-card text 1s after the dashboard mounted, but Admin.jsx kicks off stats fetch in useEffect AFTER first render, and on this network it took ~1.5s. Increasing the wait to ~3s shows the real values (4/4). This is NOT a real bug, but UX could be improved with a loader."
+}
