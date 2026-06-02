@@ -1,0 +1,76 @@
+{
+  "theme_and_archetype": {
+    "domain": "Sports Coaching & Education",
+    "theme": "Dark",
+    "archetype": "Archetype 2: The Performance Pro (Elite Athleticism & Precision) + Swiss High-Contrast",
+    "vibe": "Confident, educational, premium, structured, no-hype.",
+    "rationale": "The dark blue base establishes authority and trust (essential for a Level 3 Coach), while the gold/yellow accent provides high-visibility kinetic energy, perfect for sports tech and modern era coaching."
+  },
+  "typography": {
+    "heading_font": "Outfit",
+    "body_font": "Manrope",
+    "heading_strategy": "Outfit provides a modern, high-tech athletic feel. Use tracking-tight for all headings > 32px. NEVER use Inter for headings.",
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter uppercase text-white",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white",
+      "h3": "text-xl sm:text-2xl font-semibold text-white",
+      "body": "text-base leading-relaxed text-slate-300",
+      "overline": "text-xs sm:text-sm font-bold tracking-[0.2em] uppercase text-[#FFC107]"
+    }
+  },
+  "color_palette": {
+    "background_base": "#0B132B",
+    "surface_cards": "#131E3A",
+    "primary_accent": "#FFC107",
+    "primary_accent_hover": "#E0A800",
+    "text_primary": "#FFFFFF",
+    "text_secondary": "#A0ABC0",
+    "whatsapp_green": "#25D366",
+    "border_subtle": "rgba(255, 255, 255, 0.1)"
+  },
+  "layout_and_spacing": {
+    "general": "Use generous padding (py-24 or py-32 for sections). Container must have internal padding.",
+    "hero": "Full height or min-h-[90vh], text overlaid on dark-tinted image (bg-[#0B132B]/85). Asymmetrical alignment (text left, form or floating stats right).",
+    "grid_strategy_who_its_for": "Bento Grid (Mode A). grid-cols-1 md:grid-cols-8 lg:grid-cols-12 with gap-6 or gap-8. Mix tall and wide cards.",
+    "cards": "Flat background with 1px subtle border (border-white/10). No soft shadows, use 1px solid strokes or 2px inner glow highlights."
+  },
+  "components": {
+    "buttons": "Sharp edges (rounded-none or max rounded-sm). Primary CTA should be gold with deep blue text (bg-[#FFC107] text-[#0B132B]). Hover state: scale up slightly, increase brightness.",
+    "forms": "Use Shadcn Form components. Inputs should have dark background (bg-[#0B132B]/50), white text, and border-white/20. Focus ring must be gold.",
+    "icons": "Use lucide-react for biomechanics (Activity/Dna), video analysis (Video/MonitorPlay), psychology (Brain), coaching (Users/Target).",
+    "whatsapp_float": "Fixed bottom-right corner. High contrast WhatsApp green (bg-[#25D366]). Must have a subtle pulse animation on the icon.",
+    "timeline": "For the 5-Day Breakdown, use a vertical connected timeline (border-l-2 border-[#FFC107]/30) with gold nodes."
+  },
+  "motion_and_interaction": {
+    "hover_states": "All cards should have a slight lift (-translate-y-1) and border color shift to gold/30 on hover.",
+    "entrance": "Staggered fade-up for grid items and timeline list.",
+    "accessibility": "Ensure focus states are visible (gold ring). Include aria-labels on icon buttons."
+  },
+  "images": [
+    {
+      "category": "hero_background",
+      "url": "https://images.pexels.com/photos/32945758/pexels-photo-32945758.jpeg",
+      "description": "Stunning view of Eden Gardens stadium at twilight with striking floodlights. Apply heavy overlay (bg-[#0B132B]/85) to ensure text readability."
+    },
+    {
+      "category": "about_coach",
+      "url": "https://images.pexels.com/photos/7207363/pexels-photo-7207363.jpeg",
+      "description": "Male sports coach in blue jacket. Use with a stark, brutalist border or inside a raw rectangular frame."
+    },
+    {
+      "category": "curriculum_visual",
+      "url": "https://images.pexels.com/photos/37043030/pexels-photo-37043030.jpeg",
+      "description": "Red cricket ball on striped pitch. Use as a textural break or alongside the 5-day breakdown."
+    }
+  ],
+  "testing_requirements": "All interactive elements, form inputs, and CTAs MUST have role-based data-testid attributes (e.g., data-testid='hero-register-button', data-testid='whatsapp-float-cta', data-testid='registration-form-name').",
+  "instructions_to_main_agent": [
+    "DO NOT use Inter for headings. Use Outfit or a similar modern geometric sans.",
+    "DO NOT use generic soft shadows. Use sharp 1px borders (border-white/10) to maintain the athletic/tech feel.",
+    "Ensure the hero overlay is heavy enough (minimum 85% opacity dark blue) so the white and gold text pops perfectly (contrast ratio > 4.5:1).",
+    "The registration form should be prominent on the page (e.g. within the hero or right after). It should save to DB, then redirect to WhatsApp number 9363099707.",
+    "Include specific trust indicators near the CTA (e.g., 'Level 3 Certified Coach').",
+    "Embed the WhatsApp number dynamically in the redirect link (https://wa.me/9363099707?text=I%20want%20to%20join%20the%205-day%20class).",
+    "Layout must be fully mobile-responsive (grid-cols-1 on mobile, scaling up to dense bento layouts on desktop)."
+  ]
+}
