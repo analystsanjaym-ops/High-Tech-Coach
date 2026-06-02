@@ -1,4 +1,5 @@
 import { MessageCircle } from "lucide-react";
+import { Link } from "react-router-dom";
 import { buildWhatsAppLink } from "@/lib/content";
 
 export default function Footer() {
@@ -58,12 +59,12 @@ export default function Footer() {
               </a>
             </li>
             <li>
-              <a
-                href="/admin"
+              <Link
+                to="/admin"
                 className="hover:text-[#FFC107] transition-colors"
               >
                 Admin
-              </a>
+              </Link>
             </li>
           </ul>
         </div>

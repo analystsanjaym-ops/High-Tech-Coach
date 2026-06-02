@@ -9,8 +9,45 @@ import { Button } from "@/components/ui/button";
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 const TOKEN_KEY = "ccc_admin_token";
+const STATIC_MODE = process.env.REACT_APP_STATIC_MODE === "true";
 
 export default function Admin() {
+  if (STATIC_MODE) {
+    return (
+      <main
+        data-testid="admin-static-disabled"
+        className="min-h-screen grid place-items-center bg-[#0B132B] px-6 text-center"
+      >
+        <div className="max-w-lg border border-white/10 bg-[#131E3A]/60 p-8">
+          <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#FFC107]">
+            Admin · Static Mode
+          </p>
+          <h1 className="font-heading mt-3 text-3xl font-black uppercase text-white">
+            Dashboard Unavailable Here
+          </h1>
+          <p className="mt-4 text-sm text-slate-300 leading-relaxed">
+            This site is published as a static page on GitHub Pages, which does
+            not run the backend. The admin leads dashboard is only available on
+            the full Emergent-hosted version of this app.
+          </p>
+          <p className="mt-3 text-sm text-slate-400 leading-relaxed">
+            Tip: Configure a Formspree endpoint in <code className="text-[#FFC107]">.env.production</code>{" "}
+            to receive lead submissions by email.
+          </p>
+          <a
+            href="#/"
+            className="mt-7 inline-block text-xs font-bold tracking-[0.2em] uppercase text-[#FFC107] border-b border-[#FFC107]/40 hover:border-[#FFC107]"
+          >
+            ← Back to landing page
+          </a>
+        </div>
+      </main>
+    );
+  }
+  return <AdminDashboard />;
+}
+
+function AdminDashboard() {
   const [token, setToken] = useState(() => localStorage.getItem(TOKEN_KEY) || "");
   const [authed, setAuthed] = useState(Boolean(localStorage.getItem(TOKEN_KEY)));
   const [loading, setLoading] = useState(false);

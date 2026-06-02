@@ -16,6 +16,8 @@ import { buildWhatsAppLink } from "@/lib/content";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
+const STATIC_MODE = process.env.REACT_APP_STATIC_MODE === "true";
+const FORMSPREE_ENDPOINT = process.env.REACT_APP_FORMSPREE_ENDPOINT || "";
 
 const ROLES = [
   "Aspiring Cricket Coach",
@@ -54,7 +56,21 @@ const RegistrationForm = forwardRef(function RegistrationForm(_props, ref) {
       if (form.email.trim()) payload.email = form.email.trim();
       if (form.city.trim()) payload.city = form.city.trim();
 
-      await axios.post(`${API}/leads`, payload);
+      if (STATIC_MODE) {
+        // Static (GitHub Pages) mode — no FastAPI backend available.
+        // Optionally forward to Formspree if configured, then redirect to WhatsApp.
+        if (FORMSPREE_ENDPOINT) {
+          try {
+            await axios.post(FORMSPREE_ENDPOINT, payload, {
+              headers: { Accept: "application/json" },
+            });
+          } catch (_) {
+            // Non-fatal — still continue to WhatsApp redirect
+          }
+        }
+      } else {
+        await axios.post(`${API}/leads`, payload);
+      }
 
       toast.success("Registered! Redirecting to WhatsApp…");
       setDone(true);
