@@ -10,12 +10,13 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-6 lg:px-10 grid md:grid-cols-3 gap-8 items-start">
         <div>
           <div className="font-heading text-xl font-black uppercase tracking-tight text-white">
-            Modern Cricket{" "}
-            <span className="text-[#FFC107]">Coaching Academy</span>
+            Coach Sanjay{" "}
+            <span className="text-[#FFC107]">Mullasseri</span>
           </div>
           <p className="mt-3 text-sm text-slate-400 leading-relaxed max-w-xs">
-            Helping aspiring coaches in India modernize their methods —
-            biomechanics, video, psychology & business.
+            BCCI Level 3 Coach & Coach Educator at the BCCI Centre of Excellence —
+            helping coaches modernize their methods with biomechanics, video,
+            psychology & performance science.
           </p>
         </div>
 
@@ -68,8 +69,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="mt-10 border-t border-white/5 pt-6 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} Modern Cricket Coaching. All rights
-        reserved.
+        © {new Date().getFullYear()} Sanjay Mullasseri. All rights reserved.
       </div>
     </footer>
   );

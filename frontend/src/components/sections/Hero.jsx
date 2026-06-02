@@ -60,7 +60,8 @@ export default function Hero({ onRegister }) {
             >
               Learn the secrets of high-tech coaching in the modern era —
               biomechanics, video analysis, psychology and session craft. Taught
-              by a Level 3 Cricket Coach & Coach Educator.
+              by <span className="text-white font-semibold">Sanjay Mullasseri</span>, BCCI Certified Level 3 Coach &
+              Coach Educator at the BCCI Centre of Excellence.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -84,12 +85,12 @@ export default function Hero({ onRegister }) {
             <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl">
               <TrustItem
                 icon={<ShieldCheck className="h-4 w-4" />}
-                label="Level 3 Certified Coach"
+                label="BCCI Level 3 Coach"
                 testId="trust-level3"
               />
               <TrustItem
                 icon={<Trophy className="h-4 w-4" />}
-                label="Coach Educator, India"
+                label="BCCI CoE Coach Educator"
                 testId="trust-educator"
               />
               <TrustItem
